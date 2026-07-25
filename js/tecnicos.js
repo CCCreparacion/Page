@@ -3,27 +3,28 @@
 // Cada técnico: { id, nombre, apellido, documento, telefono, porcentaje }
 // =============================================
 
-let tecnicos = JSON.parse(localStorage.getItem("tecnicosCCC")) || [];
+// Estas tres variables se cargan desde Firebase en bootstrap.js al arrancar.
+let tecnicos = [];
 
 // =============================================
 // FACTURACIÓN EXTRA DE TÉCNICOS
 // Para ventas, desbloqueos u otros cobros sin orden
 // Cada item: { id, tecnicoId, fecha, detalle, monto, metodoPago }
 // =============================================
-let facturacionExtra = JSON.parse(localStorage.getItem("facturacionExtraCCC")) || [];
+let facturacionExtra = [];
 
 function guardarFacturacionExtra(){
-    localStorage.setItem("facturacionExtraCCC", JSON.stringify(facturacionExtra));
+    dbSet("facturacionExtra", facturacionExtra);
 }
 
 // =============================================
 // PAGOS A TÉCNICOS
 // Cada pago: { id, tecnicoId, fecha, monto, metodoPago }
 // =============================================
-let pagosTecnicos = JSON.parse(localStorage.getItem("pagosTecnicosCCC")) || [];
+let pagosTecnicos = [];
 
 function guardarPagosTecnicos(){
-    localStorage.setItem("pagosTecnicosCCC", JSON.stringify(pagosTecnicos));
+    dbSet("pagosTecnicos", pagosTecnicos);
 }
 
 // Devuelve cuánto le queda por cobrar a un técnico en una fecha (DD/MM/YYYY)
@@ -54,7 +55,7 @@ function saldoPendienteTecnico(tecId, dia){
 }
 
 function guardarTecnicos(){
-    localStorage.setItem("tecnicosCCC", JSON.stringify(tecnicos));
+    dbSet("tecnicos", tecnicos);
 }
 
 
@@ -889,6 +890,12 @@ function eliminarFacturacionExtra(itemId, tecId){
     document.getElementById("tablaFacturacionExtra").innerHTML = renderFacturacionExtra(tecId);
 }
 
+
+// ─────────────────────────────────────────────
+// DETALLE DE REPARACIONES DE UN DÍA PUNTUAL
+// (se llama desde renderTablaDiasTecnico → onclick de cada fila)
+// ─────────────────────────────────────────────
+function verDetalleDiaTecnico(dia){
     // Encontrar el técnico activo leyendo las órdenes del día
     const ordensDia = ordenes.filter(o =>
         o.ganTecnico !== undefined &&
@@ -963,3 +970,4 @@ function eliminarFacturacionExtra(itemId, tecId){
         >VOLVER</button>
 
     `;
+}
